@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Is Your Data Used?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #000; color: #fff; font-family: Poppins, Arial, sans-serif; }
+    button, a { font: inherit; }
+    .stage { min-height: 100svh; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 95px 20px 100px; }
+    h1 { position: absolute; top: 25px; left: 15px; right: 15px; margin: 0; text-align: center; font: 400 clamp(2.4rem, 6vw, 5rem)/1.02 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; text-shadow: -2px 0 #00d8ef, 2px 0 #c22a80; z-index: 3; }
+    video { display: block; height: min(68svh, 690px); max-width: 90vw; object-fit: contain; position: relative; z-index: 1; }
+    .noise { position: absolute; inset: 90px 0 90px; pointer-events: none; overflow: hidden; z-index: 2; }
+    .fragment { position: absolute; max-width: 38vw; font-size: clamp(12px, 2.1vw, 32px); line-height: 1.2; opacity: 0; animation: appear 1.3s forwards; text-shadow: 0 0 8px #000, 1px 1px 3px #000; }
+    @keyframes appear { to { opacity: .88; } }
+    .down { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 4; color: white; text-decoration: none; text-align: center; background: #000; padding: 8px 24px; }
+    .down span { display: block; font-size: 36px; line-height: 1; }
+    .down small { font-size: 11px; letter-spacing: .12em; }
+    .pause { position: absolute; bottom: 30px; right: 4%; z-index: 4; background: #000; border: 1px solid #777; color: white; padding: 8px 12px; cursor: pointer; }
+    .calm { min-height: 100svh; background: #e9edf0; color: #222b31; padding: clamp(45px, 8vw, 110px) 8vw 45px; }
+    .reading { max-width: 1000px; margin: auto; }
+    .eyebrow { font-size: 11px; letter-spacing: .2em; color: #53636c; }
+    h2 { font: 400 clamp(2.2rem, 4.5vw, 3.4rem) 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; margin: 18px 0; }
+    p { line-height: 1.8; }
+    .intro { max-width: 680px; font-size: 18px; }
+    .platforms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; margin: 40px 0; }
+    article { border-top: 1px solid #aab6bd; padding-top: 16px; }
+    article h3 { font: 400 1.7rem 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; margin: 0 0 10px; }
+    article p { margin: 8px 0; }
+    .question { color: #415a68; font-style: italic; }
+    .navigation { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 35px; }
+    .navigation a { color: #222b31; text-decoration: none; border: 1px solid #65747c; padding: 10px 24px; font: 26px 'Bebas Neue', Impact, sans-serif; letter-spacing: 3px; }
+    a:hover, button:hover { outline: 1px solid currentColor; }
+    .note { font-size: 12px; color: #53636c; }
+    @media (max-width: 650px) { .platforms { grid-template-columns: 1fr; } .fragment { max-width: 52vw; } .pause { right: 10px; bottom: 12px; font-size: 12px; } .down { left: 40%; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fragment { animation: none; opacity: .88; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="stage" id="experience" aria-label="Information overload experience">
+      <h1>HOW IS YOUR DATA USED?</h1>
+      <video id="feed" autoplay muted loop playsinline preload="auto" aria-label="Screen recording of a TikTok For You feed">
+        <source src="./tiktok-feed.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+      <p id="video-status" role="status" style="position:absolute;top:80px;z-index:5;background:black;padding:8px" hidden></p>
+      <div class="noise" id="noise" aria-hidden="true"></div>
+      <a class="down" href="#information"><small>READ THE INFORMATION</small><span aria-hidden="true">↓</span></a>
+      <button class="pause" id="pause" type="button">Pause</button>
+    </section>
+    <section class="calm" id="information" tabindex="-1">
+      <div class="reading">
+        <div class="eyebrow">03 / HOW IS YOUR DATA USED?</div>
+        <h2>Every interaction leaves a trace.</h2>
+        <div class="intro">
+          <p>What you watch, search for, like and click can become signals about your interests. Platforms can use these signals to organize content, personalize recommendations and select advertisements.</p>
+          <p>Even small actions can contribute to a larger picture of your online behaviour.</p>
+        </div>
+        <div class="platforms">
+          <article><div class="eyebrow">01 / TIKTOK</div><h3>What holds your attention?</h3><p>Videos you watch, skip or interact with can help shape the recommendations you see next.</p><p class="question">How much of your feed is chosen by you?</p></article>
+          <article><div class="eyebrow">02 / INSTAGRAM</div><h3>What do you connect with?</h3><p>Likes, follows and interactions can help rank posts and recommend accounts or content. Activity can also inform advertising personalization.</p><p class="question">Does your feed reflect your interests, or reinforce them?</p></article>
+          <article><div class="eyebrow">03 / GOOGLE</div><h3>What are you looking for?</h3><p>Search activity and other activity, depending on your settings, can help personalize services and advertisements.</p><p class="question">What can your searches reveal about you?</p></article>
+          <article><div class="eyebrow">04 / X</div><h3>What gets a reaction?</h3><p>Accounts you follow and posts you engage with can help shape recommendations and advertising, depending on your settings.</p><p class="question">What happens when attention becomes a signal?</p></article>
+        </div>
+        <p class="note">Recorded feed and illustrative text — this page does not collect personal data.</p>
+        <nav class="navigation"><a href="#experience">↑ REPLAY EXPERIENCE</a><a href="./page4.html">NEXT →</a></nav>
+      </div>
+    </section>
+  </main>
+  <script>
+    const video = document.getElementById('feed');
+    const noise = document.getElementById('noise');
+    const pause = document.getElementById('pause');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fragments = ['WATCH TIME', 'What holds your attention?', 'Every interaction leaves a trace.', 'LIKES', 'SEARCHES', 'RECOMMENDATIONS', 'What are you looking for?', 'PERSONALIZATION', 'What gets a reaction?', 'ADVERTISEMENTS', 'FOLLOWS', 'How much of your feed is chosen by you?', 'ENGAGEMENT', 'INTERESTS', 'What can your searches reveal about you?', 'Does your feed reflect your interests, or reinforce them?', 'What happens when attention becomes a signal?', 'Even small actions can contribute to a larger picture of your online behaviour.'];
+    let visible = true, playing = !reduced, count = 0;
+    const status = document.getElementById('video-status');
+    video.muted = true;
+    video.defaultMuted = true;
+    if (reduced) { video.removeAttribute('autoplay'); video.pause(); }
+    video.addEventListener('error', () => {
+      status.hidden = false;
+      status.textContent = 'Video could not load. Check that tiktok-feed.mp4 is in the same folder as page3.html.';
+    });
+    video.addEventListener('playing', () => { status.hidden = true; });
+    function sync() {
+      if (visible && playing) video.play().catch(() => { playing = false; pause.textContent = 'Play'; status.hidden = false; status.textContent = 'Press Play to start the video.'; });
+      else video.pause();
+      pause.textContent = playing ? 'Pause' : 'Play';
+    }
+    // Add increasingly dense layers of text without flashing.
+    function addFragment() {
+      if (!visible || !playing || count >= 36) return;
+      const el = document.createElement('span');
+      el.className = 'fragment';
+      el.textContent = fragments[count % fragments.length];
+      const side = count % 2;
+      el.style.left = (count < 12 ? (side ? 69 : 3) + Math.random()*8 : 4 + Math.random()*59) + '%';
+      el.style.top = (4 + ((count * 19) % 80)) + '%';
+      el.style.color = ['#fff', '#a4eff4', '#f5a4ce'][count % 3];
+      noise.appendChild(el);
+      count++;
+    }
+    setInterval(addFragment, 1100);
+    sync();
+    pause.addEventListener('click', () => { playing = !playing; sync(); });
+    document.querySelector('.down').addEventListener('click', () => { video.pause(); visible = false; });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: .55 }).observe(document.getElementById('experience'));
+    document.querySelector('a[href="#experience"]').addEventListener('click', () => {
+      count = 0; noise.replaceChildren(); video.currentTime = 0; playing = !reduced;
+    });
+  </script>
+</body>
+</html>

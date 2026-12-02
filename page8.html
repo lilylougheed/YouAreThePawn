@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How Identity Can Get Lost</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .stage { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 6vh 5vw 24px; }
+        .heading { position: relative; text-align: center; font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; font-size: clamp(1.8rem, 5vw, 4.4rem); font-weight: 400; line-height: .72; white-space: nowrap; }
+        h1 { font: inherit; margin: 0; line-height: 1; }
+        .echo { display: block; opacity: var(--fade); transform: translateY(-.08em); transition: transform .6s, opacity .6s; }
+        .heading { cursor: crosshair; }
+        .heading .letter { display: inline-block; white-space: pre; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--angle, 0deg)); opacity: var(--alpha, 1); text-shadow: var(--shadow, none); transition: transform .65s cubic-bezier(.2,.7,.2,1), opacity .65s, text-shadow .65s; }
+        .heading.interacting .letter { transition-duration: .16s; }
+        @media (prefers-reduced-motion: reduce) { .heading .letter { transform: none !important; transition: none !important; } }
+        .copy { max-width: 680px; margin: auto 0; padding: 28px 0; text-align: center; color: #bdb8c7; font-size: clamp(.8rem, 1.1vw, .95rem); line-height: 1.8; }
+        .copy p { margin: 0 0 10px; }
+        .copy .question { color: #f1e6f7; font-style: italic; margin-bottom: 0; }
+        .portraits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(66vw, 1050px, 105vh); margin: 0 auto; }
+        .portrait { position: relative; display: block; padding: 0; border: 0; background: #000; overflow: hidden; cursor: pointer; aspect-ratio: 1060 / 1292; }
+        .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .slice { position: absolute; inset: 0; pointer-events: none; opacity: 0; clip-path: polygon(0 44%,100% 44%,100% 53%,0 53%); }
+        .portrait:hover .slice, .portrait:focus-visible .slice, .portrait.active .slice { opacity: .85; animation: glitch 1.2s steps(1) infinite; }
+        @keyframes glitch { 0%,100% { transform: translateX(0); } 25% { transform: translateX(9px); filter: hue-rotate(35deg); } 50% { transform: translateX(-7px); } 75% { transform: translateX(4px); filter: hue-rotate(-25deg); } }
+        .portrait:focus-visible, .next:focus-visible { outline: 2px solid #9ddfe5; outline-offset: 3px; z-index: 1; }
+        footer { width: 100%; display: flex; justify-content: flex-end; padding-top: 5vh; }
+        @media (max-width: 650px) { .stage { padding-top: 8vh; } .portraits { width: 100%; } .heading { font-size: clamp(1.5rem, 6.4vw, 2.4rem); } .copy { padding: 35px 0; } }
+        @media (prefers-reduced-motion: reduce) { .slice, .echo { animation: none !important; transition: none; } }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <!-- Repeated title, fading into the background. -->
+        <header class="heading">
+            <h1>HOW IDENTITY CAN GET LOST</h1>
+            <span class="echo" aria-hidden="true" style="--i:1; --fade:0.58">HOW IDENTITY CAN GET LOST</span>
+            <span class="echo" aria-hidden="true" style="--i:2; --fade:0.42">HOW IDENTITY CAN GET LOST</span>
+            <span class="echo" aria-hidden="true" style="--i:3; --fade:0.28">HOW IDENTITY CAN GET LOST</span>
+            <span class="echo" aria-hidden="true" style="--i:4; --fade:0.17">HOW IDENTITY CAN GET LOST</span>
+            <span class="echo" aria-hidden="true" style="--i:5; --fade:0.09">HOW IDENTITY CAN GET LOST</span>
+        </header>
+        <section class="copy">
+            <p>Our digital environments can influence what we see, what we value and the communities we identify with. Repeated exposure to similar ideas can reinforce our existing interests while leaving less room for other perspectives.</p>
+            <p>Belonging can help us discover ourselves. But when the desire to belong becomes stronger than the desire to explore, it can become harder to distinguish our own preferences from the expectations around us.</p>
+            <p class="question">If your environment is shaped by your past behaviour, how much room is left for who you could become?</p>
+        </section>
+        <!-- Original artwork, in the same order as the layout sketch. -->
+        <section class="portraits" aria-label="Three stages of identity loss">
+            <button class="portrait" aria-label="Faceless portrait with muted purple distortion: toggle glitch" aria-pressed="false">
+                <img src="./IMG_2555.jpg" alt="Faceless portrait with muted purple distortion">
+                <img class="slice" src="./IMG_2555.jpg" alt="" aria-hidden="true">
+            </button>
+            <button class="portrait" aria-label="Portrait with colourful digital fragmentation: toggle glitch" aria-pressed="false">
+                <img src="./IMG_2554.jpg" alt="Portrait with colourful digital fragmentation">
+                <img class="slice" src="./IMG_2554.jpg" alt="" aria-hidden="true">
+            </button>
+            <button class="portrait" aria-label="Faded portrait with radial lines: toggle glitch" aria-pressed="false">
+                <img src="./IMG_2553.jpg" alt="Faded portrait with radial lines">
+                <img class="slice" src="./IMG_2553.jpg" alt="" aria-hidden="true">
+            </button>
+        </section>
+        <footer><a class="next" href="./page9.html">NEXT →</a></footer>
+    </main>
+    <script>
+        // Fragment the repeated title around the pointer, then reconstruct it.
+        const heading = document.querySelector('.heading');
+        const letters = [];
+        heading.querySelectorAll('h1, .echo').forEach((line, row) => {
+            const original = line.textContent;
+            if (row === 0) line.setAttribute('aria-label', original);
+            line.textContent = '';
+            Array.from(original).forEach((character, index) => {
+                const span = document.createElement('span');
+                span.className = 'letter';
+                span.textContent = character;
+                span.setAttribute('aria-hidden', 'true');
+                line.appendChild(span);
+                letters.push({span, row, index});
+            });
+        });
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        function restoreTitle() {
+            heading.classList.remove('interacting');
+            letters.forEach(({span}) => span.removeAttribute('style'));
+        }
+        function fragmentTitle(event) {
+            if (reduced.matches) return;
+            heading.classList.add('interacting');
+            const positions = letters.map(({span}) => {
+                // Offset coordinates ignore the animated transforms.
+                const parent = span.parentElement.getBoundingClientRect();
+                return {y: parent.top + span.offsetHeight / 2};
+            });
+            const bounds = heading.getBoundingClientRect();
+            letters.forEach(({span, row, index}, i) => {
+                const x = bounds.left + span.offsetLeft + span.offsetWidth / 2;
+                const y = positions[i].y;
+                const dx = x - event.clientX, dy = y - event.clientY;
+                const distance = Math.hypot(dx, dy);
+                const force = Math.max(0, 1 - distance / 155);
+                const direction = dx < 0 ? -1 : 1;
+                span.style.setProperty('--dx', `${direction * force * (12 + row * 5)}px`);
+                span.style.setProperty('--dy', `${(dy < 0 ? -1 : 1) * force * (5 + row * 3)}px`);
+                span.style.setProperty('--angle', `${Math.sin(index * 2 + row) * force * 15}deg`);
+                span.style.setProperty('--alpha', String(1 - force * (row ? .75 : .35)));
+                span.style.setProperty('--shadow', force > .08 ? `${force * 3}px 0 #ff479d, ${-force * 3}px 0 #39dfff` : 'none');
+            });
+        }
+        heading.addEventListener('pointermove', fragmentTitle);
+        heading.addEventListener('pointerdown', fragmentTitle);
+        heading.addEventListener('pointerleave', restoreTitle);
+        heading.addEventListener('pointercancel', restoreTitle);
+        heading.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') restoreTitle(); });
+
+        // Clicking also activates the effect on touchscreens.
+        document.querySelectorAll('.portrait').forEach(portrait => {
+            portrait.addEventListener('click', () => {
+                const active = portrait.classList.toggle('active');
+                portrait.setAttribute('aria-pressed', String(active));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Does Our Future Look Like?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        main { min-height: 100svh; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: 7vh 6vw 100px; }
+        .earth { position: absolute; inset: 0; z-index: -2; background: #000 url('./earth.png') center center / cover no-repeat; }
+        main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,.12) 28%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.8) 85%, #000); }
+        h1 { margin: 0; font: 400 clamp(2.6rem, 6vw, 5rem)/1.02 'Bebas Neue', Impact, sans-serif; text-align: center; letter-spacing: .04em; text-shadow: -2px 0 #00d8ef, 2px 0 #c22a80; }
+        .copy { width: min(690px, 100%); text-align: center; margin-top: auto; padding-top: 35vh; }
+        p { font-size: clamp(15px, 1.25vw, 19px); line-height: 1.65; margin: 0 0 18px; text-shadow: 0 1px 8px black; }
+        .question { font-size: clamp(19px, 2vw, 28px); margin-bottom: 0; }
+        .next { position: absolute; bottom: 30px; right: 5vw; }
+        @media (max-width: 600px) { main { padding-top: 6vh; } .earth { background-size: auto 70%; background-position: center 20%; } .copy { padding-top: 30vh; } }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="earth" aria-hidden="true"></div>
+        <h1>WHAT DOES OUR FUTURE LOOK LIKE?</h1>
+        <section class="copy">
+            <p>As our digital environments become more personalized, they may increasingly influence what we discover, what we consume and how we see the world. But the future is not already written.</p>
+            <p>Technology can expand our possibilities, but its design and the choices we make also matter.</p>
+            <p class="question">What kind of future do we want to create?</p>
+        </section>
+        <a class="next" href="./page10.html">NEXT →</a>
+    </main>
+</body>
+</html>

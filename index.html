@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>YOUR MOVE IS ALREADY PREDICTED.</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Bebas Neue', sans-serif;
+      overflow-x: hidden;
+      background: black;
+      color: rgb(49, 49, 49);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: black;
+    }
+
+    #scene {
+      position: absolute;
+      inset: 0;
+    }
+
+    #scene canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* MAIN TITLE */
+
+    .chess-title {
+      position: absolute;
+      top: 35px;
+      left: 0;
+      width: 100%;
+      padding: 0 20px;
+      z-index: 2;
+      text-align: center;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      letter-spacing: .04em;
+      color: white;
+      font-size: clamp(2.6rem, 7vw, 6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+
+    /* TITLE GLITCH */
+
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+      pointer-events: auto;
+      cursor: default;
+      isolation: isolate;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      white-space: normal;
+      text-shadow: none;
+    }
+
+    .glitch-text::before {
+      color: #00eaff;
+    }
+
+    .glitch-text::after {
+      color: #690a64;
+    }
+
+    .glitch-text.glitch-active::before {
+      animation: glitch-cyan 0.15s steps(2,end) 1;
+    }
+
+    .glitch-text.glitch-active::after {
+      animation: glitch-pink 0.12s steps(2,end) 1;
+    }
+
+    @keyframes glitch-cyan {
+      0% {
+        opacity: .85;
+        transform: translate(-4px,0);
+        clip-path: inset(10% 0 65% 0);
+      }
+
+      50% {
+        opacity: .85;
+        transform: translate(5px,0);
+        clip-path: inset(50% 0 20% 0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(0,0);
+        clip-path: inset(20% 0 40% 0);
+      }
+    }
+
+    @keyframes glitch-pink {
+      0% {
+        opacity: .85;
+        transform: translate(4px,0);
+        clip-path: inset(65% 0 10% 0);
+      }
+
+      50% {
+        opacity: .85;
+        transform: translate(-5px,0);
+        clip-path: inset(20% 0 50% 0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(0,0);
+        clip-path: inset(45% 0 15% 0);
+      }
+    }
+
+    /* FLOATING CHESS PIECE TEXT */
+
+    #piece-text {
+      position: absolute;
+      z-index: 4;
+
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+
+      background: transparent;
+      border: none;
+
+      width: max-content;
+      max-width: min(220px, 70vw);
+
+      opacity: 0;
+      pointer-events: none;
+
+      transform: translateY(-50%);
+      transition: opacity 0.2s;
+
+      text-shadow: 0 2px 8px black;
+    }
+
+    #piece-text.visible {
+      opacity: 1;
+    }
+
+    /* NEXT BUTTON */
+
+    .next-button {
+      position: absolute;
+      bottom: 45px;
+      right: 50px;
+      z-index: 5;
+
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+
+      color: white;
+      text-decoration: none;
+
+      padding: 10px 20px;
+      border: 1px solid rgba(255,255,255,.5);
+      background: rgba(0,0,0,.3);
+
+      transition: color .2s, border-color .2s;
+    }
+
+    .next-button:hover,
+    .next-button:focus-visible {
+      color: #00eaff;
+      border-color: #00eaff;
+      animation: next-glitch .15s steps(2,end) 1;
+    }
+
+    @keyframes next-glitch {
+      0% {
+        transform: translateX(-4px);
+      }
+
+      50% {
+        transform: translateX(4px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    /* LOADING MESSAGE */
+
+    #status {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      z-index: 4;
+      color: #aaaaaa;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      max-width: 70%;
+      pointer-events: none;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .chess-title {
+        top: 24px;
+      }
+
+.container h1 {
+        font-size: 30px;
+      }
+
+      .glitch-text::before,
+      .glitch-text::after {
+        white-space: normal;
+      }
+
+      .next-button {
+        bottom: 25px;
+        right: 20px;
+        font-size: 24px;
+      }
+
+      #piece-text {
+        font-size: 11px;
+        max-width: 150px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .glitch-text.glitch-active::before,
+      .glitch-text.glitch-active::after,
+      .next-button:hover,
+      .next-button:focus-visible {
+        animation: none;
+      }
+
+      #piece-text {
+        transition: none;
+      }
+    }
+
+    /* Subtitle and invitation */
+    .pawn-subtitle, .move-hint {
+      display: block;
+      font-family: Poppins, Arial, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .pawn-subtitle {
+      margin-top: 18px;
+      font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+      color: #bcbcbc;
+    }
+
+    .move-hint {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #999;
+    }
+  
+    .final-title { position:absolute; z-index:6; top:7%; left:5%; width:90%; text-align:center; color:white; font:400 clamp(1.5rem,5.2vw,5rem)/1.05 'Bebas Neue',sans-serif; opacity:0; pointer-events:none; }
+    .final-title.show { opacity:1; animation:none; transform:none; text-shadow:0 0 20px #000; }
+
+    .chess-title { transition:opacity .5s; }
+    .ending .chess-title { opacity:0; pointer-events:none; }
+    .ending .glitch-text {pointer-events:none;}
+    @media(prefers-reduced-motion:reduce){.final-title.show{animation:none}}
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+</head>
+
+<body>
+
+  <header class="video-container">
+
+    <!-- THREE.JS SCENE -->
+
+    <div id="scene"></div>
+
+    <!-- MAIN TITLE -->
+
+    <h1 class="chess-title">
+      <span class="glitch-text" data-text="YOUR MOVE IS ALREADY PREDICTED.">YOUR MOVE IS ALREADY PREDICTED.</span>
+    <span class="pawn-subtitle">Are you the player, or just a pawn in a digital game?</span>
+      <span class="move-hint">Go ahead. Make your move.</span>
+    </h1>
+
+    <!-- FLOATING TEXT -->
+
+    <div id="piece-text"></div>
+    <div class="final-title" id="final-title" role="status">YOU ARE A PAWN IN THE ALGORITHM.</div>
+
+    <!-- LOADING MESSAGE -->
+
+    <div id="status">Loading chessboard...</div>
+
+    <!-- NEXT BUTTON -->
+
+    <a href="./page2.html" class="next-button">
+      NEXT →
+    </a>
+
+  </header>
+
+  <script type="module">
+
+    import * as THREE from 'three';
+
+    import { GLTFLoader }
+      from 'three/addons/loaders/GLTFLoader.js';
+
+    import { RGBELoader }
+      from 'three/addons/loaders/RGBELoader.js';
+
+
+    /* SCENE SETUP */
+
+    const host = document.getElementById('scene');
+    const status = document.getElementById('status');
+    const pieceText = document.getElementById('piece-text');
+
+    const scene = new THREE.Scene();
+
+    scene.background = new THREE.Color(0x000000);
+
+    const camera = new THREE.PerspectiveCamera(
+      35,
+      1,
+      0.1,
+      200
+    );
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true
+    });
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 1.5)
+    );
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.7;
+
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    host.appendChild(renderer.domElement);
+
+
+    /* HDR ENVIRONMENT */
+
+    const hdrLoader = new RGBELoader();
+    const environments = { warm: null, studio: null };
+    let studioPhase = false;
+    function loadEnvironment(key, file) {
+      hdrLoader.load(file, texture => {
+        texture.mapping = THREE.EquirectangularReflectionMapping;
+        environments[key] = texture;
+        scene.environment = studioPhase
+          ? (environments.studio || environments.warm)
+          : (environments.warm || environments.studio);
+      }, undefined, error => console.warn('HDR could not load:', file, error));
+    }
+    loadEnvironment('warm', './fireplace_4k.hdr');
+    loadEnvironment('studio', './ferndale_studio_04_4k.hdr');
+
+    /* ADDITIONAL LIGHTING */
+
+    scene.add(
+      new THREE.AmbientLight(0xffffff, 0.35)
+    );
+
+    const light = new THREE.DirectionalLight(
+      0xffd29a,
+      1.5
+    );
+
+    light.position.set(-5, 12, 8);
+    light.castShadow = true;
+
+    light.shadow.mapSize.set(1024, 1024);
+
+    light.shadow.camera.left = -8;
+    light.shadow.camera.right = 8;
+    light.shadow.camera.top = 8;
+    light.shadow.camera.bottom = -8;
+
+    light.shadow.camera.near = 0.1;
+    light.shadow.camera.far = 40;
+
+    light.shadow.bias = -0.0005;
+
+    scene.add(light);
+    const neutralFill = new THREE.DirectionalLight(0xffffff, 1.6);
+    neutralFill.position.set(4, 8, 10);
+    scene.add(neutralFill);
+
+
+    // Colored lights activate only during the foreground reveal.
+    const pinkReveal = new THREE.PointLight(0xff249d, 0, 12, 2);
+    const blueReveal = new THREE.PointLight(0x268cff, 0, 12, 2);
+    for (const lamp of [pinkReveal, blueReveal]) {
+      scene.add(lamp);
+    }
+
+    /* CAMERA POSITION */
+
+    function positionCamera() {
+
+      // Original camera angle
+
+      const theta = THREE.MathUtils.degToRad(30);
+      const phi = THREE.MathUtils.degToRad(68);
+
+      // Change this to zoom in or out
+
+      const distance = 17.5;
+
+      const mobileAdjustment =
+        camera.aspect < 1
+          ? 1 / camera.aspect
+          : 1;
+
+      const spherical = new THREE.Spherical(
+        distance * mobileAdjustment,
+        phi,
+        theta
+      );
+
+      camera.position.setFromSpherical(spherical);
+
+      camera.position.y += 0.8;
+
+      camera.lookAt(0, 0.8, 0);
+      camera.updateMatrixWorld(true);
+
+    }
+
+
+    /* RESIZE */
+
+    function resize() {
+
+      const width = host.clientWidth;
+      const height = host.clientHeight;
+
+      renderer.setSize(width, height);
+
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+
+      positionCamera();
+
+    }
+
+    window.addEventListener('resize', resize);
+
+    resize();
+
+
+    /* MODEL LOADER */
+
+    const loader = new GLTFLoader();
+
+    const pieces = [];
+    const interactiveMeshes = [];
+
+    let boardWidth = 8;
+    let boardDepth = 8;
+
+    let squareWidth = 1;
+    let squareDepth = 1;
+
+    let boardTop = 0;
+
+
+    /* LOAD YOUR BLENDER CHESSBOARD */
+
+    async function loadBoard() {
+
+      const gltf = await loader.loadAsync(
+        './chessboard.glb'
+      );
+
+      const board = gltf.scene;
+
+      const box = new THREE.Box3().setFromObject(board);
+
+      const size = box.getSize(
+        new THREE.Vector3()
+      );
+
+      const center = box.getCenter(
+        new THREE.Vector3()
+      );
+
+      // Normalize the board size
+
+      const scale = 8 / Math.max(size.x, size.z);
+
+      const boardGroup = new THREE.Group();
+
+      boardGroup.add(board);
+
+      board.position.sub(center);
+
+      boardGroup.scale.setScalar(scale);
+
+      scene.add(boardGroup);
+
+      boardGroup.updateMatrixWorld(true);
+
+      const finalBox =
+        new THREE.Box3().setFromObject(boardGroup);
+
+      const finalSize =
+        finalBox.getSize(new THREE.Vector3());
+
+      boardWidth = finalSize.x;
+      boardDepth = finalSize.z;
+
+      boardTop = finalBox.max.y;
+
+      squareWidth = boardWidth / 8;
+      squareDepth = boardDepth / 8;
+
+      board.traverse((object) => {
+
+        if (object.isMesh) {
+
+          object.castShadow = true;
+          object.receiveShadow = true;
+
+        }
+
+      });
+
+    }
+
+
+    /* CHESSBOARD SQUARE POSITIONS */
+
+    function squarePosition(column, row) {
+
+      return new THREE.Vector3(
+
+        -boardWidth / 2 +
+        (column + 0.5) * squareWidth,
+
+        boardTop + 0.015,
+
+        -boardDepth / 2 +
+        (row + 0.5) * squareDepth
+
+      );
+
+    }
+
+
+    /* LOAD INDIVIDUAL CHESS PIECES */
+
+    async function loadPiece(
+      file,
+      name,
+      message,
+      column,
+      row,
+      moveColumn,
+      moveRow,
+      suppliedModel = null,
+      opponent = false
+    ) {
+
+      const model = suppliedModel || (await loader.loadAsync(file)).scene;
+      // Downloaded pieces are already separate objects. Remove their old board positions.
+      if (suppliedModel) model.position.set(0, 0, 0);
+      model.updateMatrixWorld(true);
+
+      const box = new THREE.Box3().setFromObject(model);
+
+      const size = box.getSize(
+        new THREE.Vector3()
+      );
+
+      const center = box.getCenter(
+        new THREE.Vector3()
+      );
+
+
+      /* GROUP ALL PARTS TOGETHER */
+
+      const group = new THREE.Group();
+
+      const visual = new THREE.Group();
+
+      visual.add(model);
+
+      group.add(visual);
+
+
+      /* CHESS PIECE SIZE */
+
+      const baseWidth = Math.max(
+        size.x,
+        size.z
+      );
+
+      const scale = suppliedModel && opponent && name !== 'Black pawn'
+        ? Math.min(squareWidth, squareDepth) / 0.05788808 * 0.92
+        : Math.min(squareWidth, squareDepth) * 0.72 / baseWidth;
+
+      // Center the model and align its base
+
+      model.position.sub(
+        new THREE.Vector3(
+          center.x,
+          box.min.y,
+          center.z
+        )
+      );
+
+      visual.scale.setScalar(scale);
+
+
+      /* STARTING AND DESTINATION POSITIONS */
+
+      const originalPosition =
+        squarePosition(column, row);
+
+      const destinationPosition =
+        squarePosition(moveColumn, moveRow);
+
+      group.position.copy(originalPosition);
+
+      scene.add(group);
+
+
+      /* PIECE INFORMATION */
+
+      const piece = {
+
+        name: name,
+
+        message: message,
+
+        group: group,
+
+        height: size.y * scale,
+        visual: visual,
+
+        original: originalPosition,
+
+        destination: destinationPosition,
+
+        target: originalPosition.clone(),
+
+        moved: false,
+        opponent: opponent
+
+      };
+
+      pieces.push(piece);
+
+
+      /* MAKE EVERY PART INTERACTIVE */
+
+      model.traverse((object) => {
+
+        if (object.isMesh) {
+
+          object.castShadow = true;
+          object.receiveShadow = true;
+
+          object.userData.chessPiece = piece;
+
+          interactiveMeshes.push(object);
+
+        }
+
+      });
+
+      return piece;
+    }
+
+
+    /* LOAD YOUR BLENDER FILES */
+
+    const whitePawns = [];
+    const blackPawns = [];
+    const capturedIndex = Math.floor(Math.random() * 3);
+    let finale = null;
+    let ended = false;
+    const hint = document.querySelector('.move-hint');
+    let ready = false;
+    let pawnVariants = [];
+    let responding = false;
+
+    async function initialize() {
+      try {
+        await loadBoard();
+        const [set, regular, iridescent] = await Promise.all([
+          loader.loadAsync('./chess-pieces.glb'),
+          loader.loadAsync('./pawn.glb'),
+          loader.loadAsync('./irredescentpawn.glb')
+        ]);
+        pawnVariants = [iridescent.scene];
+
+        // Neutral porcelain for the starting pawns only.
+        // Keep the exported digital materials and board lighting unchanged.
+        const whitePorcelain = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          metalness: 0,
+          roughness: 0.32,
+          envMapIntensity: 0.08,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.35
+        });
+        regular.scene.traverse(object => {
+          if (object.isMesh) object.material = whitePorcelain;
+        });
+
+        const blackPorcelain = new THREE.MeshStandardMaterial({
+          color: 0x101014,
+          metalness: 0.18,
+          roughness: 0.26,
+          envMapIntensity: 0.65
+        });
+        function blackPawnModel() {
+          const model = regular.scene.clone(true);
+          model.traverse(object => {
+            if (object.isMesh) object.material = blackPorcelain;
+          });
+          return model;
+        }
+
+        const getModel = (name) => {
+          const object = set.scene.getObjectByName(name);
+          if (!object) throw new Error('Missing piece: ' + name);
+          return object.clone(true);
+        };
+
+        for (const [i, column] of [1, 3, 5].entries()) {
+          const pawn = await loadPiece(null, 'White pawn', 'Make your move.',
+            column, 5, column, 3, regular.scene.clone(true));
+          pawn.pawnIndex = i;
+          pawn.column = column;
+          whitePawns.push(pawn);
+        }
+        hint.textContent = 'Choose one of the three white pawns.';
+
+        // Opponent: eight major pieces and eight pawns.
+        const backRank = ['rook_black_01', 'knight_black_01', 'bishop_black_01',
+          'queen_black', 'king_black', 'bishop_black_02', 'knight_black_02', 'rook_black_02'];
+        for (let column = 0; column < 8; column++) {
+          await loadPiece(null, 'Black ' + backRank[column].split('_')[0],
+            'The system learns from every move you make.', column, 0, column, 0,
+            getModel('piece_' + backRank[column]), true);
+          const pawn = await loadPiece(null, 'Black pawn',
+            'Your behaviour shapes their next move.', column, 1, column, 3,
+            blackPawnModel(), true);
+          blackPawns[column] = pawn;
+        }
+        ready = true;
+        status.style.display = 'none';
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'Could not load the chess models. Check the file names and use Live Server.';
+      }
+    }
+
+    initialize();
+
+
+    /* MOUSE INTERACTION */
+
+    const raycaster = new THREE.Raycaster();
+
+    const mouse = new THREE.Vector2();
+
+    let hoveredPiece = null;
+
+    let pointerInside = false;
+
+    const canvas = renderer.domElement;
+
+
+    function updatePointer(event) {
+
+      const rect = canvas.getBoundingClientRect();
+
+      mouse.x =
+        ((event.clientX - rect.left) /
+          rect.width) * 2 - 1;
+
+      mouse.y =
+        -((event.clientY - rect.top) /
+          rect.height) * 2 + 1;
+
+    }
+
+
+    /* DETECT WHICH CHESS PIECE IS SELECTED */
+
+    function findPiece() {
+
+      raycaster.setFromCamera(mouse, camera);
+
+      const intersections =
+        raycaster.intersectObjects(
+          interactiveMeshes,
+          false
+        );
+
+      if (intersections.length > 0) {
+
+        return intersections[0]
+          .object.userData.chessPiece;
+
+      }
+
+      return null;
+
+    }
+
+
+    /* HOVER INTERACTION */
+
+    canvas.addEventListener(
+
+      'pointermove',
+
+      (event) => {
+
+        pointerInside = true;
+
+        updatePointer(event);
+
+      }
+
+    );
+
+
+    canvas.addEventListener(
+
+      'pointerleave',
+
+      () => {
+
+        pointerInside = false;
+
+        hoveredPiece = null;
+
+        pieceText.classList.remove('visible');
+
+        canvas.style.cursor = 'default';
+
+      }
+
+    );
+
+
+    /* CLICK INTERACTION */
+
+    canvas.addEventListener(
+
+      'click',
+
+      (event) => {
+
+        updatePointer(event);
+
+        scene.updateMatrixWorld(true);
+        camera.updateMatrixWorld(true);
+
+        const piece = findPiece();
+
+        if (!ready || !piece || piece.opponent || responding || ended || piece.blocked) return;
+        if (!whitePawns.includes(piece)) {
+          piece.moved = !piece.moved;
+          piece.target.copy(piece.moved ? piece.destination : piece.original);
+          return;
+        }
+        responding = true;
+        piece.target.copy(piece.destination);
+        const captured = piece.pawnIndex === capturedIndex;
+        // A neighbouring black pawn captures diagonally; the other paths are blocked.
+        const enemy = blackPawns[captured ? piece.column + 1 : piece.column];
+        hint.textContent = 'The system is responding...';
+        window.setTimeout(() => {
+          enemy.target.copy(squarePosition(captured ? piece.column + 1 : piece.column, 2));
+          window.setTimeout(() => {
+            if (captured) {
+              enemy.target.copy(piece.destination);
+              window.setTimeout(() => startFinale(piece), reducedMotion ? 0 : 350);
+            } else {
+              piece.blocked = true;
+              piece.message = 'Your path has already been decided.';
+              hint.textContent = 'Your path is blocked. Choose another pawn.';
+              responding = false;
+            }
+          }, reducedMotion ? 0 : 650);
+        }, reducedMotion ? 0 : 850);
+
+      }
+
+    );
+
+
+    /* FLOATING TEXT POSITION */
+
+    function updateFloatingText(piece) {
+
+      const position = new THREE.Vector3();
+
+      piece.group.getWorldPosition(position);
+
+      // Position the text near the top of the piece
+
+      position.y += piece.height * 0.85;
+
+      position.project(camera);
+
+      const x =
+        (position.x * 0.5 + 0.5) *
+        host.clientWidth;
+
+      const y =
+        (-position.y * 0.5 + 0.5) *
+        host.clientHeight;
+
+      const textWidth = pieceText.offsetWidth;
+
+      const textHeight = pieceText.offsetHeight;
+
+      const left = Math.max(
+        10,
+        Math.min(
+          x + 35,
+          host.clientWidth - textWidth - 10
+        )
+      );
+
+      const top = Math.max(
+        textHeight / 2 + 10,
+        Math.min(
+          y,
+          host.clientHeight - textHeight / 2 - 10
+        )
+      );
+
+      pieceText.style.left = left + 'px';
+
+      pieceText.style.top = top + 'px';
+
+    }
+
+
+    /* ORIGINAL TITLE GLITCH */
+
+    const glitchText =
+      document.querySelector('.glitch-text');
+
+    glitchText.addEventListener(
+
+      'pointerenter',
+
+      () => {
+
+        glitchText.classList.remove(
+          'glitch-active'
+        );
+
+        void glitchText.offsetWidth;
+
+        glitchText.classList.add(
+          'glitch-active'
+        );
+
+      }
+
+    );
+
+    glitchText.addEventListener(
+
+      'animationend',
+
+      (event) => {
+
+        if (event.animationName === 'glitch-cyan') {
+
+          glitchText.classList.remove(
+            'glitch-active'
+          );
+
+        }
+
+      }
+
+    );
+
+    glitchText.addEventListener(
+
+      'pointerleave',
+
+      () => {
+
+        glitchText.classList.remove(
+          'glitch-active'
+        );
+
+      }
+
+    );
+
+
+    /* ANIMATION */
+
+    const clock = new THREE.Clock();
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+
+    function startFinale(piece) {
+      ended = true;
+      document.querySelector('.video-container').classList.add('ending');
+      pieceText.classList.remove('visible');
+      finale = {piece, elapsed:0, start:piece.group.position.clone(), angle:Math.atan2(piece.group.position.z,piece.group.position.x)};
+    }
+
+    function updateFinale(dt) {
+      if (!finale) return;
+      const f = finale;
+      f.elapsed += dt;
+      const t = reducedMotion ? 1 : Math.min(f.elapsed / 3.6, 1);
+      const g = f.piece.group;
+      const orbit = Math.min(t / .72, 1);
+      const radius = Math.hypot(f.start.x,f.start.z) + 3.5 * Math.sin(orbit * Math.PI / 2);
+      const angle = f.angle + orbit * Math.PI;
+      const pos = new THREE.Vector3(Math.cos(angle)*radius, f.start.y + 2.8*orbit, Math.sin(angle)*radius);
+      const direction = camera.getWorldDirection(new THREE.Vector3());
+      const end = camera.position.clone().addScaledVector(direction, 7.5);
+      const finalScale = Math.min(3.5, 2.6 / Math.max(f.piece.height,.1));
+      end.y -= f.piece.height * finalScale * .45;
+      const blend = THREE.MathUtils.smoothstep(t,.65,1);
+      g.position.copy(pos.lerp(end,blend));
+      g.scale.setScalar(THREE.MathUtils.lerp(1,finalScale,t));
+      g.rotation.y = (1-blend)*orbit*Math.PI;
+      // Fade the warm key and reflections before switching environments.
+      const transition = THREE.MathUtils.smoothstep(t, .55, 1);
+      light.color.copy(new THREE.Color(0xffd29a)).lerp(new THREE.Color(0xffffff), transition);
+      light.intensity = THREE.MathUtils.lerp(1.5, .85, transition);
+      neutralFill.intensity = THREE.MathUtils.lerp(1.6, .65, transition);
+      if (!studioPhase && t >= .8) {
+        studioPhase = true;
+        scene.environment = environments.studio || environments.warm;
+      }
+      scene.environmentIntensity = 1 - .65 * Math.sin(Math.PI * transition);
+      // Darken the board and all other pieces without dimming the featured pawn.
+      if (!f.dimmed && t > .72) {
+        scene.traverse(o => {
+          if (!o.isMesh) return;
+          let parent = o;
+          while(parent && parent !== g) parent = parent.parent;
+          if(parent === g) return;
+          const dim = m => {const c=m.clone(); if(c.color)c.color.multiplyScalar(.18); if(c.emissive)c.emissive.multiplyScalar(.18); if('envMapIntensity' in c)c.envMapIntensity *= .2; return c;};
+          o.material = Array.isArray(o.material) ? o.material.map(dim) : dim(o.material);
+        });
+        f.dimmed=true;
+      }
+      if (t === 1) {
+        if (!f.variants) {
+          f.variants = [f.piece.visual];
+          pawnVariants.forEach(source => {
+            const model = source.clone(true);
+            model.updateMatrixWorld(true);
+            const bounds = new THREE.Box3().setFromObject(model);
+            const center = bounds.getCenter(new THREE.Vector3());
+            const size = bounds.getSize(new THREE.Vector3());
+            model.position.sub(new THREE.Vector3(center.x, bounds.min.y, center.z));
+            const wrapper = new THREE.Group();
+            wrapper.add(model);
+            wrapper.scale.setScalar(f.piece.height / Math.max(size.y, .001));
+            wrapper.visible = false;
+            g.add(wrapper);
+            f.variants.push(wrapper);
+          });
+        }
+        const elapsed = Math.max(0, f.elapsed - 3.6);
+        // Keep the iridescent model visible; pulse only its lighting.
+        f.variants.forEach((variant, i) => variant.visible = i === 1);
+        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+        const towardCamera = camera.position.clone().sub(g.position).normalize();
+        const center = g.position.clone().add(new THREE.Vector3(0, f.piece.height * finalScale * .55, 0));
+        pinkReveal.position.copy(center).addScaledVector(right, -2).addScaledVector(towardCamera, 2);
+        blueReveal.position.copy(center).addScaledVector(right, 2).addScaledVector(towardCamera, 1.5);
+        // Smooth alternating pulses, no hard strobe; steady for reduced motion.
+        const pulse = reducedMotion ? .5 : .5 + .5 * Math.sin(elapsed * Math.PI * 1.5);
+        pinkReveal.intensity = 8 + 28 * pulse;
+        blueReveal.intensity = 8 + 28 * (1 - pulse);
+        if (!f.titleShown) {
+          document.getElementById('final-title').classList.add('show');
+          f.titleShown = true;
+        }
+      }
+    }
+
+    function animate() {
+
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(
+        clock.getDelta(),
+        0.05
+      );
+
+
+      /* SMOOTH CHESS PIECE MOVEMENT */
+
+      pieces.forEach((piece) => {
+        if (finale && piece === finale.piece) return;
+
+        if (reducedMotion) {
+
+          piece.group.position.copy(
+            piece.target
+          );
+
+        } else {
+
+          piece.group.position.lerp(
+
+            piece.target,
+
+            1 - Math.exp(-5 * dt)
+
+          );
+
+          if (
+            piece.group.position.distanceTo(
+              piece.target
+            ) < 0.001
+          ) {
+
+            piece.group.position.copy(
+              piece.target
+            );
+
+          }
+
+        }
+
+      });
+
+
+      updateFinale(dt);
+
+      /* UPDATE WORLD POSITIONS */
+
+      scene.updateMatrixWorld(true);
+
+      camera.updateMatrixWorld(true);
+
+
+      /* CHECK HOVER */
+
+      if (pointerInside && !ended) {
+
+        hoveredPiece = findPiece();
+
+      } else {
+
+        hoveredPiece = null;
+
+      }
+
+
+      /* SHOW OR HIDE FLOATING TEXT */
+
+      if (hoveredPiece) {
+
+        pieceText.textContent =
+          hoveredPiece.message;
+
+        pieceText.classList.add('visible');
+
+        canvas.style.cursor = hoveredPiece.opponent || hoveredPiece.blocked ? 'default' : 'pointer';
+
+        updateFloatingText(hoveredPiece);
+
+      } else {
+
+        pieceText.classList.remove('visible');
+
+        canvas.style.cursor = 'default';
+
+      }
+
+
+      renderer.render(scene, camera);
+
+    }
+
+    animate();
+
+  </script>
+
+</body>
+</html>

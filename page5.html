@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How the Cycle Is Created</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .stage { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 32px 20px 100px; background: radial-gradient(ellipse at center, #190d25 0%, #08050d 42%, #000 76%); }
+        .eyebrow, .hint, .step { font: 11px monospace; letter-spacing: .17em; text-transform: uppercase; color: #b0a5bf; }
+        h1 { font: 400 clamp(2.5rem, 6vw, 5rem) 'Bebas Neue', Impact, sans-serif; letter-spacing: .045em; text-align: center; margin: 8px 0 0; text-shadow: -2px 0 #00d8ef, 2px 0 #a42ac8; }
+        /* Circular visualization */
+        .cycle { width: min(100%, 590px); aspect-ratio: 1; position: relative; margin: 0 auto; }
+        .arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .arc { fill: none; stroke: #7234a3; stroke-width: 5; stroke-linecap: round; transition: stroke .3s; }
+        .arc.active { stroke: #d68aff; filter: drop-shadow(0 0 6px #b34aff); }
+        .trace { fill: none; stroke: #f1c9ff; stroke-width: 2; stroke-dasharray: 7 34; opacity: .8; animation: flow 5s linear infinite; }
+        @keyframes flow { to { stroke-dashoffset: -82; } }
+        .node { position: absolute; transform: translate(-50%, -50%); border: 1px solid #70468c; background: #100a18; color: #d8c7e5; padding: 10px 15px; border-radius: 3px; font: 400 clamp(15px, 3.2vw, 24px) 'Bebas Neue', Impact, sans-serif; letter-spacing: .06em; cursor: pointer; white-space: nowrap; transition: color .2s, border-color .2s, box-shadow .2s; }
+        .node.active, .node:hover, .node:focus-visible { color: #fff; border-color: #d68aff; box-shadow: 0 0 20px #a94aff55; }
+        .one { left: 50%; top: 12%; }
+        .two { left: 82.9%; top: 69%; }
+        .three { left: 17.1%; top: 69%; }
+        .center { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); width: 51%; text-align: center; }
+        .step { color: #8ceaf0; }
+        .center h2 { font: 400 clamp(20px, 4vw, 36px) 'Bebas Neue', Impact, sans-serif; margin: 10px 0; letter-spacing: .04em; }
+        .center p { color: #c4b9cf; font-size: clamp(11px, 2.4vw, 14px); line-height: 1.7; margin: 0; }
+        .hint { text-align: center; margin: 0 0 12px; }
+        .question { color: #d4c7df; text-align: center; font-size: 14px; max-width: 620px; margin: 0; }
+        .next { position: absolute; bottom: 30px; right: 5%; }
+        @media (max-width: 480px) { .node { padding: 6px 8px; font-size: 15px; } .center { width: 54%; } .center p { line-height: 1.45; } .center h2 { margin: 5px 0; } .stage { padding-inline: 8px; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <div class="eyebrow">05 / The feedback loop</div>
+        <h1>How the Cycle Is Created</h1>
+        <div class="cycle">
+            <!-- Three clockwise arrows connect the stages. -->
+            <svg class="arrows" viewBox="0 0 500 500" aria-hidden="true">
+                <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd70ef"/></marker>
+                </defs>
+                <circle cx="250" cy="250" r="205" fill="none" stroke="#30203c" stroke-dasharray="2 9"/>
+                <path id="arc-0" class="arc active" d="M285 63 A190 190 0 0 1 438 318" marker-end="url(#arrow)"/>
+                <path id="arc-1" class="arc" d="M398 371 A190 190 0 0 1 102 371" marker-end="url(#arrow)"/>
+                <path id="arc-2" class="arc" d="M62 318 A190 190 0 0 1 215 63" marker-end="url(#arrow)"/>
+                <path class="trace" d="M285 63 A190 190 0 0 1 438 318 M398 371 A190 190 0 0 1 102 371 M62 318 A190 190 0 0 1 215 63"/>
+            </svg>
+            <button class="node one active" data-step="0" aria-pressed="true">01 / Collection</button>
+            <button class="node two" data-step="1" aria-pressed="false">02 / Prediction</button>
+            <button class="node three" data-step="2" aria-pressed="false">03 / Personalization</button>
+            <section class="center" aria-live="polite">
+                <div class="step" id="step">01 / Collection</div>
+                <h2 id="heading">Every action leaves a trace.</h2>
+                <p id="description">Clicks, searches, likes and watch time can become signals about what interests you. These signals provide information for future predictions.</p>
+            </section>
+        </div>
+        <p class="hint">Hover or select a stage to explore the cycle</p>
+        <p class="question">When your behaviour shapes your feed, and your feed shapes your behaviour, where does the cycle end?</p>
+        <a class="next" href="./page6.html">NEXT →</a>
+    </main>
+    <script>
+        // Explanations for each stage of the feedback loop.
+        const stages = [
+            { label: '01 / Collection', title: 'Every action leaves a trace.', text: 'Clicks, searches, likes and watch time can become signals about what interests you. These signals provide information for future predictions.' },
+            { label: '02 / Prediction', title: 'Your behaviour becomes a pattern.', text: 'Algorithms can use previous interactions to estimate which content you are likely to engage with next. These predictions are not always accurate.' },
+            { label: '03 / Personalization', title: 'The prediction shapes your feed.', text: 'Recommended content can influence what you see and interact with. Those new interactions generate more signals, and the cycle begins again.' }
+        ];
+        const buttons = document.querySelectorAll('.node');
+        function selectStage(index) {
+            const stage = stages[index];
+            document.getElementById('step').textContent = stage.label;
+            document.getElementById('heading').textContent = stage.title;
+            document.getElementById('description').textContent = stage.text;
+            buttons.forEach((button, i) => {
+                button.classList.toggle('active', i === index);
+                button.setAttribute('aria-pressed', String(i === index));
+                document.getElementById('arc-' + i).classList.toggle('active', i === index);
+            });
+        }
+        // Support mouse, keyboard and touch interaction.
+        buttons.forEach(button => {
+            const index = Number(button.dataset.step);
+            ['pointerenter', 'focus', 'click'].forEach(event => {
+                button.addEventListener(event, () => selectStage(index));
+            });
+        });
+    </script>
+</body>
+</html>

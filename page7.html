@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Groups Begin to Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<style>
+:root { --rail:clamp(90px,13.2vw,220px); --tile:max(calc(var(--rail) * 1.4), 21vh); }
+html { background:#000; }
+body { background:radial-gradient(ellipse at 50% 30%, #1b1024 0%, #08050d 50%, #000 85%) fixed; }
+.rail { position:fixed; top:0; bottom:0; width:var(--rail); overflow:hidden; pointer-events:none; }
+.left { left:0; border-right:1px solid var(--line); } .right { right:0; border-left:1px solid var(--line); }
+.track { animation: portraits 34s linear infinite; will-change:transform; }
+.right .track { animation-delay:-17s; }
+.track img { display:block; width:100%; height:var(--tile); object-fit:cover; filter:brightness(.5) saturate(.85); }
+@keyframes portraits { from { transform:translateY(-50%); } to { transform:translateY(0); } }
+body.paused .track { animation-play-state:paused; }
+.stage { margin:0 var(--rail); padding:clamp(36px,6vw,80px) clamp(22px,4.5vw,76px) 40px; min-height:100svh; max-width:1100px; margin-inline:auto; position:relative; }
+@media (min-width:0) { .stage { margin-left:var(--rail); margin-right:var(--rail); max-width:none; } }
+.stage > h1 { font:400 clamp(2.6rem,5.5vw,4.6rem)/1.02 var(--display); letter-spacing:.04em; margin:12px 0 26px; text-shadow:-2px 0 var(--cyan), 2px 0 var(--magenta); }
+h2 { font:400 clamp(1.8rem,3vw,2.4rem) var(--display); letter-spacing:.04em; margin:0 0 12px; }
+p { font-size:clamp(.9rem,1.1vw,1rem); line-height:1.85; margin:0 0 18px; color:var(--muted); }
+.intro { max-width:760px; }
+.hint, .signal, .number, .weight, .note { font:11px var(--mono); letter-spacing:.15em; text-transform:uppercase; color:var(--dim); }
+.worlds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2.4vw,28px); margin:22px 0; max-width:950px; }
+.world { --tone:var(--cyan-soft); position:relative; overflow:hidden; isolation:isolate; min-height:150px; border:1px solid #3a2c48; border-radius:4px; background:#0e0a15; color:var(--ink); cursor:pointer; padding:18px 20px 20px 24px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; font-family:var(--text); transition:opacity .4s, transform .3s, border-color .25s, box-shadow .25s; }
+.world:nth-child(2) { --tone:var(--pink); } .world:nth-child(3) { --tone:var(--violet); } .world:nth-child(4) { --tone:#f1c9a5; }
+.world::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--tone); }
+
+.world:hover, .world:focus-visible, .world.active { transform:translateY(-3px); border-color:var(--tone); box-shadow:0 0 26px color-mix(in srgb, var(--tone) 22%, transparent); outline:none; }
+.world:focus-visible { outline:2px solid var(--tone); outline-offset:3px; }
+.number { color:var(--tone); }
+.name { display:block; font:400 clamp(1.5rem,2.4vw,2rem) var(--display); letter-spacing:.05em; margin-top:18px; }
+.weight { display:block; margin-top:6px; }
+.meter { display:block; height:3px; background:#29232f; margin-top:10px; max-width:220px; }
+.meter i { display:block; height:100%; width:25%; background:var(--tone); transition:width .5s; }
+.controls, .footer { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.reset, .pause { background:none; color:var(--dim); border:0; text-decoration:underline; cursor:pointer; padding:8px 0; font:12px var(--text); }
+.reset:hover, .pause:hover { color:#fff; }
+.readout { border-top:1px solid var(--line); margin:28px 0; padding-top:22px; min-height:155px; }
+.readout h3 { font:400 clamp(1.7rem,2.6vw,2.2rem) var(--display); letter-spacing:.04em; margin:10px 0; }
+.signal { color:var(--cyan-soft); }
+.question { margin:0 0 6px; font-size:1rem; }
+.note { max-width:60ch; line-height:1.7; text-transform:none; letter-spacing:.04em; }
+@media(max-width:650px) { :root { --rail:12vw; } .stage { padding:28px 14px; } .worlds { grid-template-columns:1fr; } .world { min-height:130px; } .track img { filter:brightness(.4); } }
+@media(prefers-reduced-motion:reduce) { .track { animation:none; } }
+</style>
+</head>
+<body>
+<aside class="rail left" aria-hidden="true"><div class="track"><img src="IMG_2580.PNG" alt="" width="200" height="280"><img src="IMG_2581.PNG" alt="" width="200" height="280"><img src="IMG_2582.PNG" alt="" width="200" height="280"><img src="IMG_2583.jpg" alt="" width="200" height="280"><img src="IMG_2556(1).PNG" alt="" width="200" height="280"><img src="IMG_2580.PNG" alt="" width="200" height="280"><img src="IMG_2581.PNG" alt="" width="200" height="280"><img src="IMG_2582.PNG" alt="" width="200" height="280"><img src="IMG_2583.jpg" alt="" width="200" height="280"><img src="IMG_2556(1).PNG" alt="" width="200" height="280"></div></aside><aside class="rail right" aria-hidden="true"><div class="track"><img src="IMG_2582.PNG" alt="" width="200" height="280"><img src="IMG_2583.jpg" alt="" width="200" height="280"><img src="IMG_2556(1).PNG" alt="" width="200" height="280"><img src="IMG_2580.PNG" alt="" width="200" height="280"><img src="IMG_2581.PNG" alt="" width="200" height="280"><img src="IMG_2582.PNG" alt="" width="200" height="280"><img src="IMG_2583.jpg" alt="" width="200" height="280"><img src="IMG_2556(1).PNG" alt="" width="200" height="280"><img src="IMG_2580.PNG" alt="" width="200" height="280"><img src="IMG_2581.PNG" alt="" width="200" height="280"></div></aside>
+<main class="stage">
+  <div class="eyebrow">07 / The echo chamber</div>
+  <h1>How Groups Begin to Form</h1>
+  <section class="intro">
+    <p>We may all open the same application, but we do not necessarily see the same world. Recommendations can bring people with similar interests into contact with similar content, creators and communities.</p>
+    <p>When the same ideas and aesthetics appear repeatedly, they can begin to influence our sense of what is normal, desirable or important.</p>
+  </section>
+  <section>
+    <h2>Different Sides of TikTok</h2>
+    <p class="hint">Select a world repeatedly to shape your simulated feed.</p>
+    <div class="worlds" id="worlds"></div>
+    <div class="controls"><button class="reset" id="reset" type="button">Reset your feed</button><button class="pause" id="pause" type="button" aria-pressed="false">Pause portraits</button></div>
+    <div class="readout" aria-live="polite">
+      <div class="signal" id="signal">00 / No preference yet</div>
+      <h3 id="detail-title">One platform. Different realities.</h3>
+      <p id="detail">Choose a community below. As you interact with it, watch how its share of your simulated feed grows.</p>
+    </div>
+    <p class="question">At what point does belonging begin to shape who we are?</p>
+  </section>
+  <footer class="footer">
+    <div class="note">Illustrative recommendation experiment. Percentages are simulated, not TikTok statistics. No choices are stored or transmitted.</div>
+    <a class="next" href="./page8.html">NEXT →</a>
+  </footer>
+</main>
+<script>
+    const communities = [
+      { name: 'Fashion & Beauty', title: 'A shared aesthetic.', detail: 'Repeated engagement with fashion and beauty content can lead to more similar recommendations, exposing viewers to shared trends and beauty ideals.' },
+      { name: 'Fitness & Wellness', title: 'A shared routine.', detail: 'Workout and wellness videos can connect viewers with communities that share routines, goals and expectations about health and appearance.' },
+      { name: 'Art & Music', title: 'A shared creative language.', detail: 'Recommendations can help people discover artists, music and niche creative communities, encouraging collaboration and new forms of expression.' },
+      { name: 'Business & Wealth', title: 'A shared definition of success.', detail: 'Entrepreneurship and productivity content can reinforce particular aspirations about work, money and success when similar messages appear repeatedly.' }
+    ];
+    const counts = [1, 1, 1, 1];
+    const worlds = document.getElementById('worlds');
+    let selected = -1;
+
+    // Build the four interactive community cards.
+    communities.forEach((community, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'world';
+      button.setAttribute('aria-pressed', 'false');
+      button.innerHTML = `<span class="number">0${i + 1} / WORLD</span>
+
+        <span><span class="name">${community.name}</span><span class="weight">25% of feed</span><span class="meter"><i></i></span></span>`;
+      button.addEventListener('click', () => {
+        counts[i]++;
+        selected = i;
+        updateFeed();
+      });
+      worlds.appendChild(button);
+    });
+
+    // A simplified feedback loop: each selection increases that world's weight.
+    function updateFeed() {
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      const exact = counts.map(count => 100 * count / total);
+      const percentages = exact.map(Math.floor);
+      const order = exact.map((value, i) => i).sort((a, b) => (exact[b] - percentages[b]) - (exact[a] - percentages[a]));
+      let remaining = 100 - percentages.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < remaining; i++) percentages[order[i]]++;
+      [...worlds.children].forEach((button, i) => {
+        button.classList.toggle('active', i === selected);
+        button.setAttribute('aria-pressed', String(i === selected));
+        button.style.opacity = selected < 0 ? '1' : String(0.48 + 0.52 * counts[i] / Math.max(...counts));
+        button.querySelector('.weight').textContent = `${percentages[i]}% of feed`;
+        button.querySelector('.meter i').style.width = percentages[i] + '%';
+      });
+      document.getElementById('signal').textContent = selected < 0 ? '00 / No preference yet' : `0${selected + 1} / ${communities[selected].name}`;
+      document.getElementById('detail-title').textContent = selected < 0 ? 'One platform. Different realities.' : communities[selected].title;
+      document.getElementById('detail').textContent = selected < 0 ? 'Choose a community below. As you interact with it, watch how its share of your simulated feed grows.' : communities[selected].detail;
+    }
+    document.getElementById('reset').addEventListener('click', () => {
+      counts.fill(1);
+      selected = -1;
+      updateFeed();
+    });
+  
+    const pause = document.getElementById('pause');
+    pause.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('paused');
+      pause.textContent = paused ? 'Resume portraits' : 'Pause portraits';
+      pause.setAttribute('aria-pressed', String(paused));
+    });
+</script>
+</body>
+</html>

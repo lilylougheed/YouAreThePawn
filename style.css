@@ -1,0 +1,94 @@
+/* ------------------------------------------------------------------
+   Shared design system for "Your Move Is Already Predicted"
+   Fonts: Bebas Neue (display) + Poppins (text) + monospace (labels)
+   Accents: cyan + magenta glitch split, violet glow
+------------------------------------------------------------------- */
+:root {
+  --bg: #000;
+  --ink: #eee;
+  --muted: #bdb8c7;
+  --dim: #aaa4b7;
+  --line: #2c2434;
+  --cyan: #00d8ef;
+  --cyan-soft: #8ceaf0;
+  --magenta: #c22a80;
+  --pink: #e968ba;
+  --violet: #b98cff;
+  --display: 'Bebas Neue', Impact, sans-serif;
+  --text: Poppins, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page background */
+.stage-bg {
+  background: radial-gradient(ellipse at 50% 38%, #1b1024 0%, #08050d 48%, #000 78%);
+}
+
+/* Small mono label above titles */
+.eyebrow {
+  font: 11px var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Main page title with the cyan / magenta split */
+.title {
+  font: 400 clamp(2.6rem, 6vw, 5rem)/1.02 var(--display);
+  letter-spacing: .04em;
+  text-align: center;
+  margin: 14px 0;
+  text-shadow: -2px 0 var(--cyan), 2px 0 var(--magenta);
+}
+
+.accent { width: 38px; height: 2px; background: var(--cyan); margin-bottom: 14px; }
+
+.body-copy { color: var(--muted); font-size: .95rem; line-height: 1.85; }
+
+.question {
+  color: #f1e6f7;
+  font-style: italic;
+  border-left: 2px solid var(--pink);
+  padding-left: 14px;
+}
+
+/* Outlined NEXT button */
+.next {
+  display: inline-block;
+  font: 28px var(--display);
+  letter-spacing: 3px;
+  color: #fff;
+  background: rgba(8, 7, 12, .7);
+  border: 1px solid #777;
+  padding: 10px 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, box-shadow .2s;
+}
+.next:hover, .next:focus-visible {
+  color: #75eaf4;
+  border-color: #75eaf4;
+  box-shadow: 0 0 18px #00d8ef33;
+}
+.next:focus-visible { outline: 2px solid #75eaf4; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Layout helpers */
+.center { text-align: center; }
+.mono { font: 11px var(--mono); letter-spacing: .17em; text-transform: uppercase; color: var(--dim); }
+a { color: inherit; }
+button { font-family: inherit; }

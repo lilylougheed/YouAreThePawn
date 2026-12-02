@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Data Is Collected</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        main { min-height: 100svh; padding: 8vh 8vw 100px; position: relative; display: flex; flex-direction: column; }
+        h1 { margin: 0; text-align: center; font: 400 clamp(2.8rem, 6vw, 5rem)/1.02 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; text-shadow: -2px 0 #00d8ef, 2px 0 #c22a80; }
+        .layout { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9vw; padding: 6vh 3vw; }
+        .copy { max-width: 430px; }
+        h2 { font: 400 2rem 'Bebas Neue', Impact, sans-serif; letter-spacing: .04em; margin: 18px 0 10px; }
+        p { color: #bbb; font-size: 14px; line-height: 1.65; }
+        .eyebrow, .hint { color: #aaa4b7; font: 11px monospace; letter-spacing: .17em; }
+        .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+        button { background: none; color: #aaa; border: 1px solid #555; padding: 8px 12px; cursor: pointer; }
+        button.active, button:hover, button:focus-visible { color: white; border-color: #d84949; }
+        #detail { min-height: 105px; border-left: 1px solid #a32323; padding-left: 14px; }
+        #detail h2 { margin-top: 0; }
+        .question { color: white; font-size: 18px; }
+        .note { font-size: 11px; color: #999; }
+        .visual { width: min(100%, 390px); justify-self: center; }
+        .art { position: relative; cursor: crosshair; }
+        .art img { display: block; width: 100%; height: auto; }
+        .target { position: absolute; left: 26%; top: 48%; width: 110%; height: auto; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; transition: left .16s ease-out, top .16s ease-out; }
+        .hint { text-align: center; margin-top: 18px; }
+        .next { position: absolute; bottom: 30px; right: 5%; }
+        @media (max-width: 800px) {
+            main { padding: 40px 7vw 90px; }
+            .layout { grid-template-columns: 1fr; gap: 35px; padding: 35px 0; }
+            .visual { grid-row: 1; width: min(75%, 330px); }
+            .copy { max-width: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { .target { transition: none; } }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>YOUR DATA IS COLLECTED</h1>
+        <div class="layout">
+            <section class="copy">
+<div class="eyebrow">02 / THE DIGITAL TRACE</div>
+<h2>Every interaction leaves a trace.</h2>
+<p>When we interact with digital platforms, our actions can become data. What we search for, what we click on, and how long we spend looking at something can all reveal patterns about us.</p>
+<div class="choices" aria-label="Explore types of data">
+<button class="active" data-kind="0" aria-pressed="true">Activity</button><button data-kind="1" aria-pressed="false">Device</button><button data-kind="2" aria-pressed="false">Location</button><button data-kind="3" aria-pressed="false">Profile</button>
+</div>
+<div id="detail" aria-live="polite"><h2>Activity</h2><p>Clicks, searches, likes and watch time can be recorded as you interact with a platform.</p></div>
+<p class="question">But what is it used for?</p>
+<p class="note">An artistic simulation. This page does not record or transmit your interactions. Actual collection varies by service, permissions and settings.</p>
+</section>
+            <section class="visual" aria-label="Eye artwork with simulated tracking target">
+                <div class="art">
+                    <img src="./IMG_2567.jpg" alt="Pixelated eye with horizontal digital distortion">
+                    <!-- The target is separate from the original artwork. -->
+                    <svg class="target" viewBox="0 0 240 240" aria-hidden="true">
+                        <g fill="none" stroke="#c41620" stroke-width="0.9">
+                            <circle cx="120" cy="120" r="46" />
+                            <circle cx="120" cy="120" r="76" />
+                            <circle cx="120" cy="120" r="101" />
+                            <path d="M0 120 H240 M120 0 V240" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="hint">MOVE YOUR CURSOR OVER THE EYE</p>
+            </section>
+        </div>
+        <a class="next" href="./page3.html">NEXT →</a>
+    </main>
+    <script>
+        const info=[['Activity','Clicks, searches, likes and watch time can be recorded as you interact with a platform.'],['Device','Services can receive technical information such as browser type, operating system, IP address and device identifiers.'],['Location','An approximate location may be inferred from an IP address. More precise location can be available when you grant permission.'],['Profile','Information you provide, such as your account name, age or stated interests, can become part of your profile.']];
+        const buttons = document.querySelectorAll('[data-kind]');
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const kind = Number(button.dataset.kind);
+            buttons.forEach(item => {
+                item.classList.toggle('active', item === button);
+                item.setAttribute('aria-pressed', String(item === button));
+            });
+            document.querySelector('#detail h2').textContent = info[kind][0];
+            document.querySelector('#detail p').textContent = info[kind][1];
+        }));
+
+        // Follow the pointer locally; no interaction data is stored or sent.
+        const art = document.querySelector('.art');
+        const target = document.querySelector('.target');
+        art.addEventListener('pointermove', event => {
+            const bounds = art.getBoundingClientRect();
+            target.style.left = `${(event.clientX - bounds.left) / bounds.width * 100}%`;
+            target.style.top = `${(event.clientY - bounds.top) / bounds.height * 100}%`;
+        });
+        function resetTarget() {
+            target.style.left = '26%';
+            target.style.top = '48%';
+        }
+        art.addEventListener('pointerleave', resetTarget);
+        art.addEventListener('pointercancel', resetTarget);
+    </script>
+</body>
+</html>
